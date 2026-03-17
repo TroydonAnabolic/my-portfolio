@@ -4,12 +4,12 @@ import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
 const links = [
-  { label: 'About', href: '#about', page: false },
-  { label: 'Experience', href: '#experience', page: false },
+  { label: 'About', href: '/#about', page: false },
+  { label: 'Experience', href: '/#experience', page: false },
   { label: 'Projects', href: '/projects', page: true },
-  { label: 'Skills', href: '#skills', page: false },
-  { label: 'Certifications', href: '#certs', page: false },
-  { label: 'Contact', href: '#contact', page: false },
+  { label: 'Skills', href: '/#skills', page: false },
+  { label: 'Certifications', href: '/#certs', page: false },
+  { label: 'Contact', href: '/#contact', page: false },
 ]
 
 
@@ -104,7 +104,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ) : (
-            <a
+            <Link
               key={l.label}
               href={l.href}
               style={{
@@ -120,7 +120,7 @@ export default function Navbar() {
               onMouseLeave={e => (e.currentTarget.style.color = isActive ? 'var(--cyan)' : 'var(--text-muted)')}
             >
               {l.label}
-            </a>
+            </Link>
           )
         })}
         <a
